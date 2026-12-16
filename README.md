@@ -87,3 +87,11 @@ Môi trường đã kiểm tra: Ubuntu 22.04.
 - YosysHQ, *OSS CAD Suite*. https://github.com/YosysHQ/oss-cad-suite-build
 - *SymbiYosys tutorial*. https://formal.org/tutorials/symbiyosys
 - *SVA basics*. https://www.systemverilog.io/verification/sva-basics/
+
+## License
+
+- `rtl/cve2/`: Apache License 2.0 (OpenHW Group, lowRISC, ETH Zurich), see `licenses/Apache-2.0.txt`.
+- Croc SoC files (`rtl/core_wrap.sv`, `rtl/croc_pkg.sv`, `rtl/croc_soc.sv`, `SoC/dv/tb_croc_soc.sv`):
+  Solderpad Hardware License 0.51 (ETH Zurich, University of Bologna), see `licenses/SHL-0.51.md`.
+- Modified files are marked in their headers.
+- Other files: © 2026 HWArch4MTD. License to be decided.
