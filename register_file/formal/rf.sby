@@ -1,0 +1,71 @@
+# rf.sby - SymbiYosys jobs for the shuffled register file (B1/B2/B3)
+#   sby -f rf.sby            run every task
+#   sby -f rf.sby b3_bmc     run one task
+#   *_xm tasks: XorMask = 1 (stored = value ^ key), +NumArch re-key cycles per busy run,
+#   so their depth is larger; the DUT's FORMAL invariant a_xor_inv is checked in every task
+[tasks]
+b1_bmc   b1 bmc
+b2_bmc   b2 bmc
+b3_bmc   b3 bmc
+b3_cover b3 cover
+b3_wit   b3 bmc wit
+b1_xm    b1 bmc xm
+b2_xm    b2 bmc xm
+b3_xm    b3 bmc xm
+b3_xm_wit b3 bmc wit xm
+b1_xm_cover b1 cover xm
+
+[options]
+bmc:   mode bmc
+cover: mode cover
+# depth per task (a task name is also a tag)
+b1_bmc:      depth 40
+b2_bmc:      depth 30
+b3_bmc:      depth 60
+b3_cover:    depth 60
+b3_wit:      depth 60
+b1_xm:       depth 50
+b2_xm:       depth 50
+b3_xm:       depth 90
+b3_xm_wit:   depth 90
+b1_xm_cover: depth 35
+
+[engines]
+bmc: abc bmc3
+cover: smtbmc yices
+
+[script]
+read -formal rf_xor_mask_b1.sv rf_shuffle_ctrl_b1.sv rf_perm_gen_b1.sv rf_addr_map_b1.sv rf_phys_array_b1.sv cve2_register_file_shuffle_b1.sv
+read -formal rf_xor_mask_b2.sv rf_shuffle_ctrl_b2.sv rf_perm_gen_b2.sv rf_addr_map_b2.sv rf_phys_array_b2.sv cve2_register_file_shuffle_b2.sv
+read -formal rf_xor_mask_b3.sv rf_shuffle_ctrl_b3.sv rf_perm_gen_b3.sv rf_addr_map_b3.sv rf_phys_array_b3.sv cve2_register_file_shuffle_b3.sv
+~wit: read -formal rf_scoreboard.sv rf_formal_top.sv
+wit:  read -formal -DWITNESS rf_scoreboard.sv rf_formal_top.sv
+b1: chparam -set B 1 rf_formal_top
+b2: chparam -set B 2 rf_formal_top
+b3: chparam -set B 3 rf_formal_top
+xm: chparam -set XM 1 rf_formal_top
+prep -flatten -top rf_formal_top
+b1: techmap t:$shiftx
+b1: setundef -anyseq
+
+[files]
+../rtl/rtl_b1/rf_xor_mask_b1.sv
+../rtl/rtl_b1/rf_shuffle_ctrl_b1.sv
+../rtl/rtl_b1/rf_perm_gen_b1.sv
+../rtl/rtl_b1/rf_addr_map_b1.sv
+../rtl/rtl_b1/rf_phys_array_b1.sv
+../rtl/rtl_b1/cve2_register_file_shuffle_b1.sv
+../rtl/rtl_b2/rf_xor_mask_b2.sv
+../rtl/rtl_b2/rf_shuffle_ctrl_b2.sv
+../rtl/rtl_b2/rf_perm_gen_b2.sv
+../rtl/rtl_b2/rf_addr_map_b2.sv
+../rtl/rtl_b2/rf_phys_array_b2.sv
+../rtl/rtl_b2/cve2_register_file_shuffle_b2.sv
+../rtl/rtl_b3/rf_xor_mask_b3.sv
+../rtl/rtl_b3/rf_shuffle_ctrl_b3.sv
+../rtl/rtl_b3/rf_perm_gen_b3.sv
+../rtl/rtl_b3/rf_addr_map_b3.sv
+../rtl/rtl_b3/rf_phys_array_b3.sv
+../rtl/rtl_b3/cve2_register_file_shuffle_b3.sv
+../tb/rf_scoreboard.sv
+rf_formal_top.sv

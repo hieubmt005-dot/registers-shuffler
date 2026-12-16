@@ -1,0 +1,143 @@
+-------------------------------------
+| Tool Version : Vivado v.2024.2
+| Date         : Thu Dec 10 12:15:23 2026
+| Host         : hieu-ThinkPad-T16-Gen-1
+| Design       : design_1
+| Device       : xck26-sfvc784-2LV-C-
+-------------------------------------
+
+For more information on clockInfo.txt clock routing debug file see https://support.xilinx.com/s/article/000035660?language=en_US
+
+***********************
+Running Pre-CRP Checker
+***********************
+Number of global clocks: 7
+	Number of BUFGCE: 2
+	Number of BUFGCE_HDIO: 0
+	Number of BUFG_CTRL: 4
+	Number of BUFGCE_DIV: 0
+	Number of BUFG_GT: 0
+	Number of BUFG_PS: 1
+	Number of BUFG_FABRIC: 0
+	Running suboptimal placement checker for 5 clocks (and their loads) which do not have the CLOCK_LOW_FANOUT property but have a fanout less than 2000...
+Pre-CRP Checker took 0 secs
+
+********************************
+Clock Net Route Info (CRP Input)
+********************************
+Clock 1: i_ps/ps_i/clkwiz_0/inst/clk_out1
+	Clock source type: BUFGCE
+	Clock source region: X1Y0
+	initial rect ((0, 0), (2, 2))
+
+Clock 2: i_croc_soc/i_rstgen/i_rstgen_bypass/i_tc_clk_mux2_rst_no/synced_rst_n
+	Clock source type: BUFG_CTRL
+	Clock source region: X1Y1
+	initial rect ((1, 1), (2, 2))
+
+Clock 3: i_croc/i_dmi_jtag/tck
+	Clock source type: BUFGCE
+	Clock source region: X1Y3
+	initial rect ((1, 2), (1, 3))
+
+Clock 4: i_rstgen/i_rstgen_bypass/i_tc_clk_mux2_rst_no/rst_n
+	Clock source type: BUFG_CTRL
+	Clock source region: X1Y1
+	initial rect ((1, 1), (2, 2))
+
+Clock 5: i_croc_soc/i_rstgen/i_rstgen_bypass/i_tc_clk_mux2_rst_n/rst_n_0
+	Clock source type: BUFG_CTRL
+	Clock source region: X1Y1
+	initial rect ((0, 1), (1, 1))
+
+Clock 6: i_rstgen/i_rstgen_bypass/i_tc_clk_mux2_rst_n/rst_n_1
+	Clock source type: BUFG_CTRL
+	Clock source region: X1Y2
+	initial rect ((0, 1), (1, 2))
+
+Clock 7: i_ps/ps_i/ps_0/inst/pl_clk0
+	Clock source type: BUFG_PS
+	Clock source region: X0Y3
+	Clock regions with locked loads: X1Y0 
+	initial rect ((0, 0), (1, 3))
+
+
+
+*****************
+User Constraints:
+*****************
+No user constraints found
+
+
+***********************
+Running Pre-CRP Checker
+***********************
+Number of global clocks: 7
+	Number of BUFGCE: 2
+	Number of BUFGCE_HDIO: 0
+	Number of BUFG_CTRL: 4
+	Number of BUFGCE_DIV: 0
+	Number of BUFG_GT: 0
+	Number of BUFG_PS: 1
+	Number of BUFG_FABRIC: 0
+	Running suboptimal placement checker for 5 clocks (and their loads) which do not have the CLOCK_LOW_FANOUT property but have a fanout less than 2000...
+********************************
+Clock Net Route Info (CRP Input)
+********************************
+Clock 1: i_ps/ps_i/clkwiz_0/inst/clk_out1
+	Clock source type: BUFGCE fixed to track 17
+	Clock source region: X1Y0
+	Clock locked root: X1Y2
+	Clock regions with locked loads: X1Y1 X1Y3 X2Y2 X2Y3 
+	initial rect ((1, 0), (2, 3))
+
+Clock 2: i_croc_soc/i_rstgen/i_rstgen_bypass/i_tc_clk_mux2_rst_no/synced_rst_n
+	Clock source type: BUFG_CTRL
+	Clock source region: X1Y1
+	Clock locked root: X1Y1
+	Clock regions with locked loads: X1Y3 X2Y2 X2Y3 
+	initial rect ((1, 1), (2, 3))
+
+Clock 3: i_croc/i_dmi_jtag/tck
+	Clock source type: BUFGCE fixed to track 4
+	Clock source region: X1Y3
+	Clock locked root: X2Y2
+	Clock regions with locked loads: X2Y2 
+	initial rect ((1, 2), (2, 3))
+
+Clock 4: i_rstgen/i_rstgen_bypass/i_tc_clk_mux2_rst_no/rst_n
+	Clock source type: BUFG_CTRL
+	Clock source region: X1Y1
+	Clock locked root: X1Y1
+	Clock regions with locked loads: X2Y2 
+	initial rect ((1, 1), (2, 2))
+
+Clock 5: i_croc_soc/i_rstgen/i_rstgen_bypass/i_tc_clk_mux2_rst_n/rst_n_0
+	Clock source type: BUFG_CTRL
+	Clock source region: X1Y1
+	Clock locked root: X1Y1
+	Clock regions with locked loads: X1Y1 
+	initial rect ((1, 1), (1, 1))
+
+Clock 6: i_rstgen/i_rstgen_bypass/i_tc_clk_mux2_rst_n/rst_n_1
+	Clock source type: BUFG_CTRL
+	Clock source region: X1Y2
+	Clock locked root: X1Y2
+	Clock regions with locked loads: X1Y1 
+	initial rect ((1, 1), (1, 2))
+
+Clock 7: i_ps/ps_i/ps_0/inst/pl_clk0
+	Clock source type: BUFG_PS fixed to track 0
+	Clock source region: X0Y3
+	Clock locked root: X1Y0
+	Clock regions with locked loads: X1Y0 
+	initial rect ((0, 0), (1, 3))
+
+
+
+*****************
+User Constraints:
+*****************
+No user constraints found
+
+
